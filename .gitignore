@@ -1,0 +1,5 @@
+build/
+hist
+testes
+bench
+.hist/
