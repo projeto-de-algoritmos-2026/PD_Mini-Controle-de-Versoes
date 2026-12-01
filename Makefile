@@ -1,17 +1,20 @@
 
 CXX      ?= g++
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
+GTEST    ?= -lgtest_main -lgtest -pthread
 
 MODULOS    = texto diff_comum alinhamento huffman agm
+TESTES     = texto alinhamento huffman agm
 OBJETOS    = $(MODULOS:%=build/%.o)
+OBJ_TESTES = $(TESTES:%=build/test_%.o)
 CABECALHOS = $(wildcard src/*.h)
 
 .PHONY: all verificar clean
 
 all: testes
 
-testes: $(OBJETOS) build/testes.o
-	$(CXX) $(CXXFLAGS) -o $@ $^
+testes: $(OBJETOS) $(OBJ_TESTES)
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(GTEST)
 
 verificar: testes
 	./testes
@@ -19,7 +22,7 @@ verificar: testes
 build/%.o: src/%.cpp $(CABECALHOS) | build
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
-build/testes.o: tests/testes.cpp $(CABECALHOS) | build
+build/test_%.o: tests/test_%.cpp tests/auxiliares.h $(CABECALHOS) | build
 	$(CXX) $(CXXFLAGS) -Isrc -c -o $@ $<
 
 build:
