@@ -29,19 +29,63 @@ Como extensões, o projeto também usa o **código de Huffman** para comprimir o
 | -- | -- | -- | -- |
 | LCS (diff por linha) | `src/diff_lcs.cpp` | O(n·m) | O(m) valores + n·m/4 bytes de direções |
 | Needleman-Wunsch (diff por caractere) | `src/alinhamento.cpp` | O(n·m) | O(n·m) |
-| LIS + patience diff | `src/diff_patience.cpp` | O(n log n) típico; O(n·m) no pior caso | O(n) |
+| LIS + patience diff | `src/diff_patience.cpp` | O(n log n) típico; O(n·m) no pior caso | O(n) típico; n·m/4 bytes no pior caso (trechos sem âncoras) |
 | Huffman | `src/huffman.cpp` | O(n + k log k), k ≤ 256 | O(k) |
 | Kruskal + Union-Find | `src/agm.cpp` | O(E log E) | O(V + E) |
 
 ## Screenshots
 
-![Salvar versões e listar o histórico](assets/log.png)
+Saídas reais do programa.
 
-![Diff por caractere com cores](assets/diff.png)
+**Versões salvas (`./hist log notas.txt`):**
 
-![Comparação entre os diffs LCS e patience](assets/patience.png)
+```
+VER   DATA/HORA            TIPO                    DISCO  MENSAGEM
+v1    2026-12-01 15:11:36  completa                 38 B  versão inicial
+v2    2026-12-01 15:11:36  delta de v1              54 B  arroz integral e açúcar
+Total: 2 versão(ões), 92 bytes em disco.
+```
 
-![Estatísticas de armazenamento](assets/estatisticas.png)
+**Mesma alteração com os dois algoritmos (`./hist diff p.txt 1 2`, com e sem `--algoritmo patience`):** `titulo` foi movido para o fim. A LCS mantém as três linhas `item`; o patience usa `titulo`, a única linha não repetida, como âncora.
+
+```
+--- p.txt (v1)
++++ p.txt (v2)   [algoritmo: lcs]
+- titulo
+  item
+  item
+  item
++ titulo
+-- 1 linha(s) adicionada(s), 1 removida(s), 3 mantida(s)
+```
+
+```
+--- p.txt (v1)
++++ p.txt (v2)   [algoritmo: patience]
++ item
++ item
++ item
+  titulo
+- item
+- item
+- item
+-- 3 linha(s) adicionada(s), 3 removida(s), 1 mantida(s)
+```
+
+**Espaço por estratégia (`./hist estatisticas h.txt`):** histórico em que a v2 reescreve o arquivo inteiro e a v3 volta à v1 com uma linha a mais.
+
+```
+Espaço ocupado por estratégia (3 versões; 3 deltas calculados para a AGM)
+
+ESTRATEGIA              SEM HUFFMAN             COM HUFFMAN
+Copias completas             7027 B   100.0%         6628 B    94.3%
+Deltas em cadeia            12238 B   174.2%         9657 B   137.4%
+Deltas da AGM                7222 B   102.8%         5916 B    84.2%
+
+(percentuais em relação às cópias completas sem Huffman; com Huffman,
+ cada objeto só é comprimido se ficar menor do que o original)
+Em disco agora: 12238 bytes (Huffman desligado).
+```
 
 ## Instalação
 
@@ -85,6 +129,7 @@ Os testes ficam em `tests/`, com um arquivo por módulo (`test_texto.cpp`, `test
 ./hist comprimir <arquivo>                comprime o histórico com Huffman
 ./hist otimizar <arquivo>                 reorganiza os deltas usando a AGM
 ./hist estatisticas <arquivo>             compara o espaço das estratégias de armazenamento
+./hist ajuda                              mostra a lista de comandos
 ```
 
 Exemplo passo a passo:
@@ -117,12 +162,12 @@ Saída do diff por caractere:
 -- 2 linha(s) adicionada(s), 1 removida(s), 4 mantida(s)
 ```
 
-O histórico fica na pasta `.hist/`, ao lado do arquivo. A versão 1 é guardada completa e as demais como deltas.
+O histórico fica na pasta `.hist/`, ao lado do arquivo. A versão 1 é guardada completa e cada versão nova é salva como delta da anterior. O comando `otimizar` pode trocar a versão-base dos deltas, mas só reescreve o histórico se isso reduzir o espaço em disco.
 
 ## Outros
 
-- **Benchmark:** `./bench` compara o tempo do diff por LCS com o do patience em arquivos de 100 a 20.000 linhas e o espaço ocupado por cada estratégia de armazenamento. Em 20.000 linhas com 5% de alterações, a LCS levou cerca de 535 ms e o patience cerca de 6 ms.
-- **LCS × patience:** a LCS sempre encontra o menor diff possível. O patience é muito mais rápido e prioriza linhas únicas, o que costuma deixar o diff mais legível, mas nem sempre produz o menor diff.
+- **Benchmark:** `./bench` compara o tempo do diff por LCS com o do patience em arquivos de 100 a 20.000 linhas e o espaço ocupado por cada estratégia de armazenamento em históricos de 10 versões, com arquivos de 100 a 5.000 linhas. Em 20.000 linhas com 5% de alterações, a LCS levou de 1.459 a 1.610 ms e o patience de 6 a 12 ms (3 execuções em um Intel Core i7-1165G7, WSL2, `g++` 15 com `-O2`). Os tempos variam conforme a máquina; as contagens de edições e de bytes se repetem, porque a semente é fixa.
+- **LCS × patience:** a LCS encontra o menor diff possível, exceto acima do limite descrito abaixo. O patience costuma ser muito mais rápido e prioriza linhas únicas, o que costuma deixar o diff mais legível, mas nem sempre produz o menor diff. Sem linhas únicas em comum, ele recorre à LCS e o tempo dos dois é semelhante.
 - **Limitações:**
   - A LCS é quadrática; acima de 10⁹ células da tabela, o trecho recebe um diff simplificado.
   - Blocos de texto movidos aparecem como remoção mais adição.
