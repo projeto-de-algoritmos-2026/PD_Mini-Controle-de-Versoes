@@ -46,20 +46,28 @@ Como extensões, o projeto também usa o **código de Huffman** para comprimir o
 ## Instalação
 
 **Linguagem:** C++17<br>
-**Framework:** nenhum (apenas a biblioteca padrão)<br>
+**Framework:** nenhum no programa (apenas a biblioteca padrão); [GoogleTest](https://github.com/google/googletest) nos testes<br>
 
-Pré-requisitos: Linux ou WSL2, com `g++` 9 ou mais novo e `make`.
+Pré-requisitos: Linux ou WSL2, com `g++` 9 ou mais novo, `make` e GoogleTest (usado apenas para compilar os testes).
 
 ```bash
 sudo apt update
-sudo apt install -y build-essential
+sudo apt install -y build-essential libgtest-dev
 ```
 
 Para compilar e rodar os testes:
 
 ```bash
-make          # gera os executáveis hist, testes e bench
-./testes      # deve terminar com: 2264 verificações, 0 falha(s).
+make            # gera os executáveis hist, testes e bench
+make verificar  # roda todos os testes; deve terminar com "[  PASSED  ]"
+```
+
+Sem o GoogleTest, `make hist bench` compila apenas o programa e o benchmark.
+
+Os testes ficam em `tests/`, com um arquivo por módulo (`test_texto.cpp`, `test_agm.cpp` etc.). Para rodar só um grupo:
+
+```bash
+./testes --gtest_filter='Kruskal.*'
 ```
 
 ## Uso
