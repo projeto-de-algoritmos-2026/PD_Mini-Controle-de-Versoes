@@ -4,7 +4,7 @@ CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
 GTEST    ?= -lgtest_main -lgtest -pthread
 
 MODULOS    = texto diff_comum alinhamento huffman agm
-TESTES     = texto alinhamento huffman agm
+TESTES     = texto diff_comum alinhamento huffman agm
 OBJETOS    = $(MODULOS:%=build/%.o)
 OBJ_TESTES = $(TESTES:%=build/test_%.o)
 CABECALHOS = $(wildcard src/*.h)
