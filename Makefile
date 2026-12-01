@@ -2,7 +2,7 @@
 CXX      ?= g++
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
 
-MODULOS    = texto
+MODULOS    = texto alinhamento
 OBJETOS    = $(MODULOS:%=build/%.o)
 CABECALHOS = $(wildcard src/*.h)
 
