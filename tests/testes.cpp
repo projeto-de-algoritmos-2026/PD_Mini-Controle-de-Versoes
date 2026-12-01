@@ -5,6 +5,7 @@
 #include <vector>
 #include "agm.h"
 #include "alinhamento.h"
+#include "huffman.h"
 #include "texto.h"
 static int totalVerificacoes = 0;
 static int totalFalhas = 0;
@@ -44,6 +45,11 @@ static void executar(const char* nome, void (*teste)()) {
 static std::mt19937 gerador(12345);
 static int sortear(int minimo, int maximo) {
     return std::uniform_int_distribution<int>(minimo, maximo)(gerador);
+}
+static std::string bytesAleatorios(size_t tamanho, int alfabeto) {
+    std::string dados;
+    for (size_t i = 0; i < tamanho; ++i) dados.push_back(static_cast<char>(sortear(0, alfabeto - 1)));
+    return dados;
 }
 static void testeTextoIdaEVolta() {
     const std::vector<std::string> casos = {
@@ -107,6 +113,44 @@ static void testeAlinhamento() {
     pontuacao.lacuna = -2;
     VERIFICAR(alinharSequencias(dividirUtf8("GATTACA"), dividirUtf8("GATTACA"), pontuacao).pontuacao == 7);
     VERIFICAR(alinharSequencias(dividirUtf8("AB"), dividirUtf8("A"), pontuacao).pontuacao == -1);
+}
+static void verificarIdaEVoltaHuffman(const std::string& dados) {
+    const std::string comprimido = comprimirHuffman(dados);
+    VERIFICAR(descomprimirHuffman(comprimido) == dados);
+}
+static void testeHuffman() {
+    verificarIdaEVoltaHuffman("");
+    verificarIdaEVoltaHuffman("a");
+    verificarIdaEVoltaHuffman(std::string(1000, 'x'));
+    verificarIdaEVoltaHuffman(std::string(7, '\0'));
+    verificarIdaEVoltaHuffman("ab");
+    verificarIdaEVoltaHuffman("abracadabra");
+    verificarIdaEVoltaHuffman("linha 1\nlinha 2\n\n   \n");
+    std::string todosOsBytes;
+    for (int valor = 0; valor < 256; ++valor) todosOsBytes.push_back(static_cast<char>(valor));
+    verificarIdaEVoltaHuffman(todosOsBytes);
+    for (int rodada = 0; rodada < 60; ++rodada) {
+        verificarIdaEVoltaHuffman(bytesAleatorios(static_cast<size_t>(sortear(0, 3000)),
+                                                  sortear(1, 256)));
+    }
+    std::string fibonacci;
+    size_t anterior = 1;
+    size_t atual = 1;
+    for (int simbolo = 0; simbolo < 20; ++simbolo) {
+        fibonacci += std::string(atual, static_cast<char>('a' + simbolo));
+        const size_t proximo = anterior + atual;
+        anterior = atual;
+        atual = proximo;
+    }
+    verificarIdaEVoltaHuffman(fibonacci);
+    const std::string texto = bytesAleatorios(20000, 4);
+    const std::string comprimido = comprimirHuffman(texto);
+    VERIFICAR(comprimido.size() < texto.size());
+    VERIFICAR(taxaCompressao(texto.size(), comprimido.size()) > 0.5);
+    VERIFICAR(comprimido.size() <= TAMANHO_CABECALHO_HUFFMAN + 20000 / 4 + 600);
+    VERIFICAR_ERRO(descomprimirHuffman("isto não é huffman"));
+    VERIFICAR_ERRO(descomprimirHuffman(comprimido.substr(0, comprimido.size() - 10)));
+    VERIFICAR(taxaCompressao(0, 0) == 0.0);
 }
 static void testeUnionFind() {
     UnionFind conjuntos(6);
@@ -182,6 +226,7 @@ int main() {
     executar("texto: normalização de \\r\\n", testeNormalizacaoCrlf);
     executar("texto: conversão de números de versão", testeAnalisarInteiro);
     executar("alinhamento: distância de edição e backtracking", testeAlinhamento);
+    executar("Huffman: descompressão devolve os bytes originais", testeHuffman);
     executar("Union-Find: união e busca", testeUnionFind);
     executar("Kruskal: custo confere com Prim", testeKruskal);
     std::cout << "\n" << totalVerificacoes << " verificações, " << totalFalhas << " falha(s).\n";

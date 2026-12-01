@@ -2,7 +2,7 @@
 CXX      ?= g++
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
 
-MODULOS    = texto diff_comum alinhamento agm
+MODULOS    = texto diff_comum alinhamento huffman agm
 OBJETOS    = $(MODULOS:%=build/%.o)
 CABECALHOS = $(wildcard src/*.h)
 
