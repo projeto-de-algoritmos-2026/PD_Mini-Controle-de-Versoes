@@ -13,7 +13,10 @@ CABECALHOS = $(wildcard src/*.h)
 
 .PHONY: all verificar clean
 
-all: testes
+all: hist testes
+
+hist: $(OBJETOS) build/main.o
+	$(CXX) $(CXXFLAGS) -o $@ $^
 
 testes: $(OBJETOS) $(OBJ_TESTES)
 	$(CXX) $(CXXFLAGS) -o $@ $^ $(GTEST)
@@ -31,4 +34,4 @@ build:
 	mkdir -p build
 
 clean:
-	rm -rf build testes
+	rm -rf build hist testes
