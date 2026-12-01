@@ -13,13 +13,16 @@ CABECALHOS = $(wildcard src/*.h)
 
 .PHONY: all verificar clean
 
-all: hist testes
+all: hist testes bench
 
 hist: $(OBJETOS) build/main.o
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
 testes: $(OBJETOS) $(OBJ_TESTES)
 	$(CXX) $(CXXFLAGS) -o $@ $^ $(GTEST)
+
+bench: $(OBJETOS) build/bench.o
+	$(CXX) $(CXXFLAGS) -o $@ $^
 
 verificar: testes
 	./testes
@@ -30,8 +33,11 @@ build/%.o: src/%.cpp $(CABECALHOS) | build
 build/test_%.o: tests/test_%.cpp tests/auxiliares.h $(CABECALHOS) | build
 	$(CXX) $(CXXFLAGS) -Isrc -c -o $@ $<
 
+build/bench.o: benchmark/bench.cpp $(CABECALHOS) | build
+	$(CXX) $(CXXFLAGS) -Isrc -c -o $@ $<
+
 build:
 	mkdir -p build
 
 clean:
-	rm -rf build hist testes
+	rm -rf build hist testes bench
