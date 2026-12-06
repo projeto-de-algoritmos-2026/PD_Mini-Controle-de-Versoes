@@ -1,14 +1,14 @@
 # Mini Controle de Versões
 
-**Número da Lista:** X<br>
+**Número da Lista:** 5<br>
 **Conteúdo da Disciplina:** Programação Dinâmica<br>
 
 ## Alunos
 
 | Matrícula | Aluno |
 | -- | -- |
-| 23/1027159 | Lucas Alves |
-| 23/1027186 | Samuel Nogueira Caetano |
+| 231027159 | Lucas Alves |
+| 231027186 | Samuel Nogueira Caetano |
 
 ## Sobre
 
@@ -27,65 +27,49 @@ Como extensões, o projeto também usa o **código de Huffman** para comprimir o
 
 | Algoritmo | Arquivo | Tempo | Espaço |
 | -- | -- | -- | -- |
-| LCS (diff por linha) | `src/diff_lcs.cpp` | O(n·m) | O(m) valores + n·m/4 bytes de direções |
-| Needleman-Wunsch (diff por caractere) | `src/alinhamento.cpp` | O(n·m) | O(n·m) |
-| LIS + patience diff | `src/diff_patience.cpp` | O(n log n) típico; O(n·m) no pior caso | O(n) típico; n·m/4 bytes no pior caso (trechos sem âncoras) |
-| Huffman | `src/huffman.cpp` | O(n + k log k), k ≤ 256 | O(k) |
-| Kruskal + Union-Find | `src/agm.cpp` | O(E log E) | O(V + E) |
+| LCS (diff por linha) | `src/diff/diff_lcs.cpp` | O(n·m) | O(m) valores + n·m/4 bytes de direções |
+| Needleman-Wunsch (diff por caractere) | `src/diff/alinhamento.cpp` | O(n·m) | O(n·m) |
+| LIS + patience diff | `src/diff/diff_patience.cpp` | O(n log n) típico; O(n·m) no pior caso | O(n) típico; n·m/4 bytes no pior caso (trechos sem âncoras) |
+| Huffman | `src/armazenamento/huffman.cpp` | O(n + k log k), k ≤ 256 | O(k) |
+| Kruskal + Union-Find | `src/armazenamento/agm.cpp` | O(E log E) | O(V + E) |
 
 ## Screenshots
 
-Saídas reais do programa.
+**Ajuda (`./hist ajuda`):**
 
-**Versões salvas (`./hist log notas.txt`):**
+![Lista de comandos do hist](docs/imagens/ajuda.svg)
 
-```
-VER   DATA/HORA            TIPO                    DISCO  MENSAGEM
-v1    2026-12-01 15:11:36  completa                 38 B  versão inicial
-v2    2026-12-01 15:11:36  delta de v1              54 B  arroz integral e açúcar
-Total: 2 versão(ões), 92 bytes em disco.
-```
+**Salvando versões e listando o histórico (`salvar` e `log`):**
 
-**Mesma alteração com os dois algoritmos (`./hist diff p.txt 1 2`, com e sem `--algoritmo patience`):** `titulo` foi movido para o fim. A LCS mantém as três linhas `item`; o patience usa `titulo`, a única linha não repetida, como âncora.
+![Duas versões salvas e listadas com hist log](docs/imagens/salvar_log.svg)
 
-```
---- p.txt (v1)
-+++ p.txt (v2)   [algoritmo: lcs]
-- titulo
-  item
-  item
-  item
-+ titulo
--- 1 linha(s) adicionada(s), 1 removida(s), 3 mantida(s)
-```
+**Diff com realce por caractere (`diff --caractere --cor`):** a linha alterada mostra em destaque só o trecho novo (` integral`), calculado pelo Needleman-Wunsch.
 
-```
---- p.txt (v1)
-+++ p.txt (v2)   [algoritmo: patience]
-+ item
-+ item
-+ item
-  titulo
-- item
-- item
-- item
--- 3 linha(s) adicionada(s), 3 removida(s), 1 mantida(s)
-```
+![Diff colorido com realce por caractere](docs/imagens/diff_caractere.svg)
 
-**Espaço por estratégia (`./hist estatisticas h.txt`):** histórico em que a v2 reescreve o arquivo inteiro e a v3 volta à v1 com uma linha a mais.
+**Mesma alteração com os dois algoritmos (LCS × patience):** `titulo` foi movido para o fim. A LCS mantém as três linhas `item`; o patience usa `titulo`, a única linha não repetida, como âncora.
 
-```
-Espaço ocupado por estratégia (3 versões; 3 deltas calculados para a AGM)
+![Comparação entre o diff por LCS e o patience diff](docs/imagens/diff_algoritmos.svg)
 
-ESTRATEGIA              SEM HUFFMAN             COM HUFFMAN
-Copias completas             7027 B   100.0%         6628 B    94.3%
-Deltas em cadeia            12238 B   174.2%         9657 B   137.4%
-Deltas da AGM                7222 B   102.8%         5916 B    84.2%
+**Origem de cada linha e restauração (`blame` e `restaurar`):**
 
-(percentuais em relação às cópias completas sem Huffman; com Huffman,
- cada objeto só é comprimido se ficar menor do que o original)
-Em disco agora: 12238 bytes (Huffman desligado).
-```
+![Saída do hist blame e restauração da versão 1](docs/imagens/blame_restaurar.svg)
+
+**Espaço por estratégia (`estatisticas`):** histórico em que a v2 reescreve o arquivo inteiro e a v3 volta à v1 com uma linha a mais. Em cadeia, a v3 vira um delta grande da v2; a AGM escolhe a v1 como base.
+
+![Comparação do espaço ocupado por estratégia](docs/imagens/estatisticas.svg)
+
+**Reorganização com a AGM e compressão com Huffman (`otimizar` e `comprimir`):**
+
+![Saída dos comandos otimizar e comprimir](docs/imagens/otimizar_comprimir.svg)
+
+**Testes automatizados (GoogleTest):**
+
+![Todos os testes passando](docs/imagens/testes.svg)
+
+**Benchmark (`./bench`)**, executado em um Apple M5 (macOS, Apple Clang, `-O2`):
+
+![Saída do benchmark](docs/imagens/bench.svg)
 
 ## Instalação
 
@@ -108,11 +92,30 @@ make verificar  # roda todos os testes; deve terminar com "[  PASSED  ]"
 
 Sem o GoogleTest, `make hist bench` compila apenas o programa e o benchmark.
 
-Os testes ficam em `tests/`, com um arquivo por módulo (`test_texto.cpp`, `test_agm.cpp` etc.). Para rodar só um grupo:
+Os testes ficam em `tests/`, com um arquivo por módulo, na mesma pasta do módulo em `src/` (por exemplo, `tests/diff/test_diff_lcs.cpp` e `tests/armazenamento/test_agm.cpp`). Para rodar só um grupo:
 
 ```bash
 ./testes --gtest_filter='Kruskal.*'
 ```
+
+## Estrutura do projeto
+
+```
+.
+├── src/
+│   ├── util/            # leitura, escrita e divisão de texto em linhas (texto)
+│   ├── diff/            # diff por LCS e patience, Needleman-Wunsch e blame
+│   ├── armazenamento/   # deltas, Huffman, AGM (Kruskal), estratégias e repositório .hist/
+│   └── cli/             # interface de linha de comando, impressão do diff e main
+├── tests/               # testes GoogleTest, nas mesmas pastas de src/
+│   └── auxiliares.h     # funções de apoio compartilhadas pelos testes
+├── benchmark/           # bench.cpp: tempo do diff e espaço por estratégia
+├── scripts/             # gerar_capturas.py: gera as imagens do README
+├── docs/imagens/        # capturas de terminal usadas no README
+└── Makefile
+```
+
+Os `#include` usam o caminho a partir de `src/` (por exemplo, `#include "diff/diff_lcs.h"`). Os objetos compilados ficam em `build/`, que repete essa mesma estrutura de pastas.
 
 ## Uso
 
@@ -147,20 +150,7 @@ printf 'Lista de compras\n\narroz integral\nfeijão\ncafé\naçúcar\n' > notas.
 ./hist restaurar notas.txt 1
 ```
 
-Saída do diff por caractere:
-
-```
---- notas.txt (v1)
-+++ notas.txt (v2)   [algoritmo: lcs]
-  Lista de compras
-
-- arroz
-+ arroz{+ integral+}
-  feijão
-  café
-+ açúcar
--- 2 linha(s) adicionada(s), 1 removida(s), 4 mantida(s)
-```
+A saída de cada comando aparece nas [Screenshots](#screenshots).
 
 O histórico fica na pasta `.hist/`, ao lado do arquivo. A versão 1 é guardada completa e cada versão nova é salva como delta da anterior. O comando `otimizar` pode trocar a versão-base dos deltas, mas só reescreve o histórico se isso reduzir o espaço em disco.
 

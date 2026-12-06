@@ -4,7 +4,7 @@
 #include <random>
 #include <string>
 #include <vector>
-#include "texto.h"
+#include "util/texto.h"
 
 // Cada teste cria o seu gerador, com semente fixa: o resultado não depende
 // da ordem de execução nem de --gtest_filter/--gtest_shuffle.
