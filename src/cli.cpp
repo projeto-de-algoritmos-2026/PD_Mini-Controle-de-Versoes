@@ -8,7 +8,7 @@
 #include "diff/diff_lcs.h"
 #include "diff/diff_patience.h"
 #include "estrategias.h"
-#include "huffman.h"
+#include "armazenamento/huffman.h"
 #include "repositorio.h"
 #include "saida.h"
 #include "util/texto.h"

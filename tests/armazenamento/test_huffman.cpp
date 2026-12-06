@@ -1,4 +1,4 @@
-#include "huffman.h"
+#include "armazenamento/huffman.h"
 #include <gtest/gtest.h>
 #include <string>
 #include "auxiliares.h"

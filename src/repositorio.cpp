@@ -5,7 +5,7 @@
 #include <sstream>
 #include "delta.h"
 #include "estrategias.h"
-#include "huffman.h"
+#include "armazenamento/huffman.h"
 namespace fs = std::filesystem;
 namespace {
 const char* const ASSINATURA_INDICE = "hist-indice";
