@@ -7,8 +7,8 @@
 
 | Matrícula | Aluno |
 | -- | -- |
-| 23/1027159 | Lucas Alves |
-| 23/1027186 | Samuel Nogueira Caetano |
+| 231027159 | Lucas Alves |
+| 231027186 | Samuel Nogueira Caetano |
 
 ## Sobre
 
