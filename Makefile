@@ -7,7 +7,7 @@ MODULOS = util/texto \
           diff/diff_comum diff/diff_lcs diff/diff_patience diff/alinhamento diff/blame \
           armazenamento/huffman armazenamento/delta armazenamento/agm \
           armazenamento/estrategias armazenamento/repositorio \
-          cli/saida cli
+          cli/saida cli/cli
 
 # Cada teste fica em tests/<pasta>/test_<modulo>.cpp.
 TESTES = util/texto \
@@ -25,7 +25,7 @@ INCLUDES   = -Isrc
 
 all: hist testes bench
 
-hist: $(OBJETOS) build/src/main.o
+hist: $(OBJETOS) build/src/cli/main.o
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
 testes: $(OBJETOS) $(OBJ_TESTES)
