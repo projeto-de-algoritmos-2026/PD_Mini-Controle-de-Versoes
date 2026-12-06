@@ -2,7 +2,7 @@ CXX      ?= g++
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
 GTEST    ?= -lgtest_main -lgtest -pthread
 
-# Módulos do programa, no formato [pasta/]modulo (relativo a src/).
+# Módulos do programa, no formato pasta/modulo (relativo a src/).
 MODULOS = util/texto \
           diff/diff_comum diff/diff_lcs diff/diff_patience diff/alinhamento diff/blame \
           armazenamento/huffman armazenamento/delta armazenamento/agm \
@@ -18,7 +18,7 @@ TESTES = util/texto \
 
 OBJETOS    = $(MODULOS:%=build/src/%.o)
 OBJ_TESTES = $(foreach t,$(TESTES),build/tests/$(dir $(t))test_$(notdir $(t)).o)
-CABECALHOS = $(wildcard src/*.h src/*/*.h)
+CABECALHOS = $(wildcard src/*/*.h)
 INCLUDES   = -Isrc
 
 .PHONY: all verificar clean
