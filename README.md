@@ -108,7 +108,7 @@ make verificar  # roda todos os testes; deve terminar com "[  PASSED  ]"
 
 Sem o GoogleTest, `make hist bench` compila apenas o programa e o benchmark.
 
-Os testes ficam em `tests/`, com um arquivo por módulo (`test_texto.cpp`, `test_agm.cpp` etc.). Para rodar só um grupo:
+Os testes ficam em `tests/`, com um arquivo por módulo, na mesma pasta do módulo em `src/` (por exemplo, `tests/diff/test_diff_lcs.cpp` e `tests/armazenamento/test_agm.cpp`). Para rodar só um grupo:
 
 ```bash
 ./testes --gtest_filter='Kruskal.*'
