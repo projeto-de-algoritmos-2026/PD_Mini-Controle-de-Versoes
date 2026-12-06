@@ -4,7 +4,7 @@
 #include <fstream>
 #include <sstream>
 #include "armazenamento/delta.h"
-#include "estrategias.h"
+#include "armazenamento/estrategias.h"
 #include "armazenamento/huffman.h"
 namespace fs = std::filesystem;
 namespace {

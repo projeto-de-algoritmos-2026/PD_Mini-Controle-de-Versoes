@@ -1,4 +1,4 @@
-#include "estrategias.h"
+#include "armazenamento/estrategias.h"
 #include "armazenamento/agm.h"
 #include "armazenamento/delta.h"
 #include "armazenamento/huffman.h"
