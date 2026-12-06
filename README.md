@@ -27,11 +27,11 @@ Como extensões, o projeto também usa o **código de Huffman** para comprimir o
 
 | Algoritmo | Arquivo | Tempo | Espaço |
 | -- | -- | -- | -- |
-| LCS (diff por linha) | `src/diff_lcs.cpp` | O(n·m) | O(m) valores + n·m/4 bytes de direções |
-| Needleman-Wunsch (diff por caractere) | `src/alinhamento.cpp` | O(n·m) | O(n·m) |
-| LIS + patience diff | `src/diff_patience.cpp` | O(n log n) típico; O(n·m) no pior caso | O(n) típico; n·m/4 bytes no pior caso (trechos sem âncoras) |
-| Huffman | `src/huffman.cpp` | O(n + k log k), k ≤ 256 | O(k) |
-| Kruskal + Union-Find | `src/agm.cpp` | O(E log E) | O(V + E) |
+| LCS (diff por linha) | `src/diff/diff_lcs.cpp` | O(n·m) | O(m) valores + n·m/4 bytes de direções |
+| Needleman-Wunsch (diff por caractere) | `src/diff/alinhamento.cpp` | O(n·m) | O(n·m) |
+| LIS + patience diff | `src/diff/diff_patience.cpp` | O(n log n) típico; O(n·m) no pior caso | O(n) típico; n·m/4 bytes no pior caso (trechos sem âncoras) |
+| Huffman | `src/armazenamento/huffman.cpp` | O(n + k log k), k ≤ 256 | O(k) |
+| Kruskal + Union-Find | `src/armazenamento/agm.cpp` | O(E log E) | O(V + E) |
 
 ## Screenshots
 
