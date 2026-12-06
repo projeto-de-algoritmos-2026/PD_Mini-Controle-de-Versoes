@@ -162,5 +162,4 @@ O histórico fica na pasta `.hist/`, ao lado do arquivo. A versão 1 é guardada
   - A LCS é quadrática; acima de 10⁹ células da tabela, o trecho recebe um diff simplificado.
   - Blocos de texto movidos aparecem como remoção mais adição.
   - Quebras de linha do Windows (`\r\n`) são normalizadas para `\n`.
-- **Imagens do README:** depois de `make`, rode `python3 scripts/gerar_capturas.py` (Python 3, sem dependências externas). O script executa os comandos numa pasta temporária e grava as capturas em `docs/imagens/`, com as cores do terminal.
 - **Melhorias possíveis:** o algoritmo de Hirschberg (LCS em espaço linear) ou o de Myers (diff em O(n·d)).
