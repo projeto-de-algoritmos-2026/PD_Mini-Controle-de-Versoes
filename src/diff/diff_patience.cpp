@@ -1,4 +1,4 @@
-#include "diff_patience.h"
+#include "diff/diff_patience.h"
 #include "diff/diff_lcs.h"
 std::vector<int> maiorSubsequenciaCrescente(const std::vector<int>& valores) {
     const int n = static_cast<int>(valores.size());

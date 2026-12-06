@@ -1,4 +1,4 @@
-#include "diff_patience.h"
+#include "diff/diff_patience.h"
 #include <gtest/gtest.h>
 #include <algorithm>
 #include <string>
