@@ -1,6 +1,6 @@
 # Mini Controle de Versões
 
-**Número da Lista:** X<br>
+**Número da Lista:** 5<br>
 **Conteúdo da Disciplina:** Programação Dinâmica<br>
 
 ## Alunos
