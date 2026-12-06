@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <string>
 #include <vector>
-#include "alinhamento.h"
+#include "diff/alinhamento.h"
 namespace {
 const char* const COR_VERMELHA = "\033[31m";
 const char* const COR_VERDE = "\033[32m";

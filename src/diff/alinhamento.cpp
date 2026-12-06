@@ -1,4 +1,4 @@
-#include "alinhamento.h"
+#include "diff/alinhamento.h"
 #include <algorithm>
 std::vector<std::string> dividirUtf8(const std::string& texto) {
     std::vector<std::string> simbolos;
