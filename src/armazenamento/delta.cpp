@@ -1,4 +1,4 @@
-#include "delta.h"
+#include "armazenamento/delta.h"
 #include "diff/diff_lcs.h"
 namespace {
 const char* const PREFIXO_CABECALHO = "hist-delta 1 ";

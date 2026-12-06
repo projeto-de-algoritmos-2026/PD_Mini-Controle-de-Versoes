@@ -5,14 +5,14 @@ GTEST    ?= -lgtest_main -lgtest -pthread
 # Módulos do programa, no formato [pasta/]modulo (relativo a src/).
 MODULOS = util/texto \
           diff/diff_comum diff/diff_lcs diff/diff_patience diff/alinhamento diff/blame \
-          armazenamento/huffman delta agm \
+          armazenamento/huffman armazenamento/delta agm \
           estrategias repositorio \
           saida cli
 
 # Cada teste fica em tests/<pasta>/test_<modulo>.cpp.
 TESTES = util/texto \
          diff/diff_comum diff/diff_lcs diff/diff_patience diff/alinhamento diff/blame \
-         armazenamento/huffman delta agm \
+         armazenamento/huffman armazenamento/delta agm \
          estrategias repositorio \
          saida
 

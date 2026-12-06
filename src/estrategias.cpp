@@ -1,6 +1,6 @@
 #include "estrategias.h"
 #include "agm.h"
-#include "delta.h"
+#include "armazenamento/delta.h"
 #include "armazenamento/huffman.h"
 std::vector<int> planoCadeia(int quantidade) {
     std::vector<int> base(static_cast<size_t>(quantidade > 0 ? quantidade : 0));

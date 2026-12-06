@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 #include "auxiliares.h"
-#include "delta.h"
+#include "armazenamento/delta.h"
 
 TEST(PlanoCadeia, CadaVersaoApontaParaAAnterior) {
     EXPECT_EQ(planoCadeia(4), (std::vector<int>{-1, 0, 1, 2}));

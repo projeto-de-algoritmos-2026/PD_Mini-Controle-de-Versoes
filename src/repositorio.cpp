@@ -3,7 +3,7 @@
 #include <ctime>
 #include <fstream>
 #include <sstream>
-#include "delta.h"
+#include "armazenamento/delta.h"
 #include "estrategias.h"
 #include "armazenamento/huffman.h"
 namespace fs = std::filesystem;
