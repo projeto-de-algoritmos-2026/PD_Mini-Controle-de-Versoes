@@ -114,6 +114,25 @@ Os testes ficam em `tests/`, com um arquivo por módulo, na mesma pasta do módu
 ./testes --gtest_filter='Kruskal.*'
 ```
 
+## Estrutura do projeto
+
+```
+.
+├── src/
+│   ├── util/            # leitura, escrita e divisão de texto em linhas (texto)
+│   ├── diff/            # diff por LCS e patience, Needleman-Wunsch e blame
+│   ├── armazenamento/   # deltas, Huffman, AGM (Kruskal), estratégias e repositório .hist/
+│   └── cli/             # interface de linha de comando, impressão do diff e main
+├── tests/               # testes GoogleTest, nas mesmas pastas de src/
+│   └── auxiliares.h     # funções de apoio compartilhadas pelos testes
+├── benchmark/           # bench.cpp: tempo do diff e espaço por estratégia
+├── scripts/             # gerar_capturas.py: gera as imagens do README
+├── docs/imagens/        # capturas de terminal usadas no README
+└── Makefile
+```
+
+Os `#include` usam o caminho a partir de `src/` (por exemplo, `#include "diff/diff_lcs.h"`). Os objetos compilados ficam em `build/`, que repete essa mesma estrutura de pastas.
+
 ## Uso
 
 ```
