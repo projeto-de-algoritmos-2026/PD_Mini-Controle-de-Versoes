@@ -4,7 +4,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "blame.h"
+#include "diff/blame.h"
 #include "diff/diff_lcs.h"
 #include "diff/diff_patience.h"
 #include "estrategias.h"

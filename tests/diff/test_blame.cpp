@@ -1,4 +1,4 @@
-#include "blame.h"
+#include "diff/blame.h"
 #include <gtest/gtest.h>
 #include <string>
 #include <vector>

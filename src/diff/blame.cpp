@@ -1,4 +1,4 @@
-#include "blame.h"
+#include "diff/blame.h"
 #include "diff/diff_lcs.h"
 std::vector<int> calcularBlame(const std::vector<Texto>& versoes) {
     if (versoes.empty()) return {};
