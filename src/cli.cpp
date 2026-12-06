@@ -10,7 +10,7 @@
 #include "armazenamento/estrategias.h"
 #include "armazenamento/huffman.h"
 #include "armazenamento/repositorio.h"
-#include "saida.h"
+#include "cli/saida.h"
 #include "util/texto.h"
 namespace fs = std::filesystem;
 namespace {

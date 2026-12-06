@@ -7,14 +7,14 @@ MODULOS = util/texto \
           diff/diff_comum diff/diff_lcs diff/diff_patience diff/alinhamento diff/blame \
           armazenamento/huffman armazenamento/delta armazenamento/agm \
           armazenamento/estrategias armazenamento/repositorio \
-          saida cli
+          cli/saida cli
 
 # Cada teste fica em tests/<pasta>/test_<modulo>.cpp.
 TESTES = util/texto \
          diff/diff_comum diff/diff_lcs diff/diff_patience diff/alinhamento diff/blame \
          armazenamento/huffman armazenamento/delta armazenamento/agm \
          armazenamento/estrategias armazenamento/repositorio \
-         saida
+         cli/saida
 
 OBJETOS    = $(MODULOS:%=build/src/%.o)
 OBJ_TESTES = $(foreach t,$(TESTES),build/tests/$(dir $(t))test_$(notdir $(t)).o)
