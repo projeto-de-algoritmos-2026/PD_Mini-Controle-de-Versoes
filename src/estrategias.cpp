@@ -1,5 +1,5 @@
 #include "estrategias.h"
-#include "agm.h"
+#include "armazenamento/agm.h"
 #include "armazenamento/delta.h"
 #include "armazenamento/huffman.h"
 std::vector<int> planoCadeia(int quantidade) {
