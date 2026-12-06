@@ -9,7 +9,7 @@
 #include "diff/diff_patience.h"
 #include "armazenamento/estrategias.h"
 #include "armazenamento/huffman.h"
-#include "repositorio.h"
+#include "armazenamento/repositorio.h"
 #include "saida.h"
 #include "util/texto.h"
 namespace fs = std::filesystem;

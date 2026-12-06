@@ -6,14 +6,14 @@ GTEST    ?= -lgtest_main -lgtest -pthread
 MODULOS = util/texto \
           diff/diff_comum diff/diff_lcs diff/diff_patience diff/alinhamento diff/blame \
           armazenamento/huffman armazenamento/delta armazenamento/agm \
-          armazenamento/estrategias repositorio \
+          armazenamento/estrategias armazenamento/repositorio \
           saida cli
 
 # Cada teste fica em tests/<pasta>/test_<modulo>.cpp.
 TESTES = util/texto \
          diff/diff_comum diff/diff_lcs diff/diff_patience diff/alinhamento diff/blame \
          armazenamento/huffman armazenamento/delta armazenamento/agm \
-         armazenamento/estrategias repositorio \
+         armazenamento/estrategias armazenamento/repositorio \
          saida
 
 OBJETOS    = $(MODULOS:%=build/src/%.o)
