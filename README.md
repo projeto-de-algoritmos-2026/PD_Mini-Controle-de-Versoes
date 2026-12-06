@@ -35,57 +35,41 @@ Como extensões, o projeto também usa o **código de Huffman** para comprimir o
 
 ## Screenshots
 
-Saídas reais do programa.
+**Ajuda (`./hist ajuda`):**
 
-**Versões salvas (`./hist log notas.txt`):**
+![Lista de comandos do hist](docs/imagens/ajuda.svg)
 
-```
-VER   DATA/HORA            TIPO                    DISCO  MENSAGEM
-v1    2026-12-01 15:11:36  completa                 38 B  versão inicial
-v2    2026-12-01 15:11:36  delta de v1              54 B  arroz integral e açúcar
-Total: 2 versão(ões), 92 bytes em disco.
-```
+**Salvando versões e listando o histórico (`salvar` e `log`):**
 
-**Mesma alteração com os dois algoritmos (`./hist diff p.txt 1 2`, com e sem `--algoritmo patience`):** `titulo` foi movido para o fim. A LCS mantém as três linhas `item`; o patience usa `titulo`, a única linha não repetida, como âncora.
+![Duas versões salvas e listadas com hist log](docs/imagens/salvar_log.svg)
 
-```
---- p.txt (v1)
-+++ p.txt (v2)   [algoritmo: lcs]
-- titulo
-  item
-  item
-  item
-+ titulo
--- 1 linha(s) adicionada(s), 1 removida(s), 3 mantida(s)
-```
+**Diff com realce por caractere (`diff --caractere --cor`):** a linha alterada mostra em destaque só o trecho novo (` integral`), calculado pelo Needleman-Wunsch.
 
-```
---- p.txt (v1)
-+++ p.txt (v2)   [algoritmo: patience]
-+ item
-+ item
-+ item
-  titulo
-- item
-- item
-- item
--- 3 linha(s) adicionada(s), 3 removida(s), 1 mantida(s)
-```
+![Diff colorido com realce por caractere](docs/imagens/diff_caractere.svg)
 
-**Espaço por estratégia (`./hist estatisticas h.txt`):** histórico em que a v2 reescreve o arquivo inteiro e a v3 volta à v1 com uma linha a mais.
+**Mesma alteração com os dois algoritmos (LCS × patience):** `titulo` foi movido para o fim. A LCS mantém as três linhas `item`; o patience usa `titulo`, a única linha não repetida, como âncora.
 
-```
-Espaço ocupado por estratégia (3 versões; 3 deltas calculados para a AGM)
+![Comparação entre o diff por LCS e o patience diff](docs/imagens/diff_algoritmos.svg)
 
-ESTRATEGIA              SEM HUFFMAN             COM HUFFMAN
-Copias completas             7027 B   100.0%         6628 B    94.3%
-Deltas em cadeia            12238 B   174.2%         9657 B   137.4%
-Deltas da AGM                7222 B   102.8%         5916 B    84.2%
+**Origem de cada linha e restauração (`blame` e `restaurar`):**
 
-(percentuais em relação às cópias completas sem Huffman; com Huffman,
- cada objeto só é comprimido se ficar menor do que o original)
-Em disco agora: 12238 bytes (Huffman desligado).
-```
+![Saída do hist blame e restauração da versão 1](docs/imagens/blame_restaurar.svg)
+
+**Espaço por estratégia (`estatisticas`):** histórico em que a v2 reescreve o arquivo inteiro e a v3 volta à v1 com uma linha a mais. Em cadeia, a v3 vira um delta grande da v2; a AGM escolhe a v1 como base.
+
+![Comparação do espaço ocupado por estratégia](docs/imagens/estatisticas.svg)
+
+**Reorganização com a AGM e compressão com Huffman (`otimizar` e `comprimir`):**
+
+![Saída dos comandos otimizar e comprimir](docs/imagens/otimizar_comprimir.svg)
+
+**Testes automatizados (GoogleTest):**
+
+![Todos os testes passando](docs/imagens/testes.svg)
+
+**Benchmark (`./bench`)**, executado em um Apple M5 (macOS, Apple Clang, `-O2`):
+
+![Saída do benchmark](docs/imagens/bench.svg)
 
 ## Instalação
 
