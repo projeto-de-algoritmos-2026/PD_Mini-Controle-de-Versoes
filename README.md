@@ -150,20 +150,7 @@ printf 'Lista de compras\n\narroz integral\nfeijão\ncafé\naçúcar\n' > notas.
 ./hist restaurar notas.txt 1
 ```
 
-Saída do diff por caractere:
-
-```
---- notas.txt (v1)
-+++ notas.txt (v2)   [algoritmo: lcs]
-  Lista de compras
-
-- arroz
-+ arroz{+ integral+}
-  feijão
-  café
-+ açúcar
--- 2 linha(s) adicionada(s), 1 removida(s), 4 mantida(s)
-```
+A saída de cada comando aparece nas [Screenshots](#screenshots).
 
 O histórico fica na pasta `.hist/`, ao lado do arquivo. A versão 1 é guardada completa e cada versão nova é salva como delta da anterior. O comando `otimizar` pode trocar a versão-base dos deltas, mas só reescreve o histórico se isso reduzir o espaço em disco.
 
