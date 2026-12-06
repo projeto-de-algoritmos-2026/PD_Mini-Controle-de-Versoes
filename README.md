@@ -2,6 +2,7 @@
 
 **Número da Lista:** 5<br>
 **Conteúdo da Disciplina:** Programação Dinâmica<br>
+**Link da Apresentação:** https://youtu.be/1uFPozBRAFY
 
 ## Alunos
 
