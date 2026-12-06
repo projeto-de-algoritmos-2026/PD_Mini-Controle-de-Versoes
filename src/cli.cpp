@@ -11,7 +11,7 @@
 #include "huffman.h"
 #include "repositorio.h"
 #include "saida.h"
-#include "texto.h"
+#include "util/texto.h"
 namespace fs = std::filesystem;
 namespace {
 void imprimirAjuda(std::ostream& saida) {

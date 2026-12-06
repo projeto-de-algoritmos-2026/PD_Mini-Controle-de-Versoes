@@ -1,5 +1,5 @@
 #pragma once
 
 #include <vector>
-#include "texto.h"
+#include "util/texto.h"
 std::vector<int> calcularBlame(const std::vector<Texto>& versoes);

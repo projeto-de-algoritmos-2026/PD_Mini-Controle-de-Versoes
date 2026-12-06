@@ -2,7 +2,7 @@
 #include <gtest/gtest.h>
 #include <string>
 #include "auxiliares.h"
-#include "texto.h"
+#include "util/texto.h"
 
 class HuffmanIdaEVolta : public ::testing::TestWithParam<std::string> {};
 

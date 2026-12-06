@@ -3,14 +3,14 @@ CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
 GTEST    ?= -lgtest_main -lgtest -pthread
 
 # Módulos do programa, no formato [pasta/]modulo (relativo a src/).
-MODULOS = texto \
+MODULOS = util/texto \
           diff_comum diff_lcs diff_patience alinhamento blame \
           huffman delta agm \
           estrategias repositorio \
           saida cli
 
 # Cada teste fica em tests/<pasta>/test_<modulo>.cpp.
-TESTES = texto \
+TESTES = util/texto \
          diff_comum diff_lcs diff_patience alinhamento blame \
          huffman delta agm \
          estrategias repositorio \

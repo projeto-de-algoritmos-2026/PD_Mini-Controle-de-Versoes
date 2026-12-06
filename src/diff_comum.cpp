@@ -1,7 +1,7 @@
 #include "diff_comum.h"
 #include <algorithm>
 #include <unordered_map>
-#include "texto.h"
+#include "util/texto.h"
 SequenciasInternadas internarLinhas(const std::vector<std::string>& a,
                                     const std::vector<std::string>& b) {
     SequenciasInternadas resultado;

@@ -7,7 +7,7 @@
 #include "diff_lcs.h"
 #include "diff_patience.h"
 #include "estrategias.h"
-#include "texto.h"
+#include "util/texto.h"
 namespace {
 std::mt19937 gerador(42);
 int sortear(int minimo, int maximo) {

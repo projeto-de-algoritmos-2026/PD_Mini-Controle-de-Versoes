@@ -2,7 +2,7 @@
 #include <gtest/gtest.h>
 #include <string>
 #include <vector>
-#include "texto.h"
+#include "util/texto.h"
 
 using Linhas = std::vector<std::string>;
 

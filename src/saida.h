@@ -2,7 +2,7 @@
 
 #include <ostream>
 #include "diff_comum.h"
-#include "texto.h"
+#include "util/texto.h"
 struct OpcoesDiff {
     bool cor = false;
     bool caractere = false;
