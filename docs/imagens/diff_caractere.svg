@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="282" viewBox="0 0 536 282" font-family="SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14">
+<rect width="536" height="282" rx="10" fill="#1e1e2e"/>
+<rect width="536" height="34" rx="10" fill="#181825"/>
+<rect y="24" width="536" height="10" fill="#181825"/>
+<circle cx="20" cy="17" r="6" fill="#ff5f57"/>
+<circle cx="40" cy="17" r="6" fill="#febc2e"/>
+<circle cx="60" cy="17" r="6" fill="#28c840"/>
+<text x="268.0" y="22" fill="#9399b2" font-size="13" text-anchor="middle">hist diff --caractere --cor</text>
+<text x="16.0" y="62" fill="#89b4fa" xml:space="preserve" textLength="8.4" lengthAdjust="spacingAndGlyphs">$</text>
+<text x="24.4" y="62" fill="#cdd6f4" xml:space="preserve" textLength="369.6" lengthAdjust="spacingAndGlyphs"> ./hist diff notas.txt 1 2 --caractere --cor</text>
+<text x="16.0" y="82" fill="#cdd6f4" xml:space="preserve" textLength="151.2" lengthAdjust="spacingAndGlyphs">--- notas.txt (v1)</text>
+<text x="16.0" y="102" fill="#cdd6f4" xml:space="preserve" textLength="310.8" lengthAdjust="spacingAndGlyphs">+++ notas.txt (v2)   [algoritmo: lcs]</text>
+<text x="16.0" y="122" fill="#cdd6f4" xml:space="preserve" textLength="151.2" lengthAdjust="spacingAndGlyphs">  Lista de compras</text>
+<text x="16.0" y="142" fill="#cdd6f4" xml:space="preserve" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </text>
+<text x="16.0" y="162" fill="#f38ba8" xml:space="preserve" textLength="58.8" lengthAdjust="spacingAndGlyphs">- arroz</text>
+<text x="16.0" y="182" fill="#a6e3a1" xml:space="preserve" textLength="58.8" lengthAdjust="spacingAndGlyphs">+ arroz</text>
+<rect x="74.8" y="169" width="75.6" height="18" fill="#a6e3a1"/>
+<text x="74.8" y="182" fill="#1e1e2e" xml:space="preserve" textLength="75.6" lengthAdjust="spacingAndGlyphs"> integral</text>
+<text x="16.0" y="202" fill="#cdd6f4" xml:space="preserve" textLength="67.2" lengthAdjust="spacingAndGlyphs">  feijão</text>
+<text x="16.0" y="222" fill="#cdd6f4" xml:space="preserve" textLength="50.4" lengthAdjust="spacingAndGlyphs">  café</text>
+<text x="16.0" y="242" fill="#a6e3a1" xml:space="preserve" textLength="67.2" lengthAdjust="spacingAndGlyphs">+ açúcar</text>
+<text x="16.0" y="262" fill="#cdd6f4" xml:space="preserve" textLength="470.4" lengthAdjust="spacingAndGlyphs">-- 2 linha(s) adicionada(s), 1 removida(s), 4 mantida(s)</text>
+</svg>
