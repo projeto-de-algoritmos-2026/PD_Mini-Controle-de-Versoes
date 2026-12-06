@@ -1,7 +1,7 @@
 #pragma once
 
 #include <ostream>
-#include "diff_comum.h"
+#include "diff/diff_comum.h"
 #include "util/texto.h"
 struct OpcoesDiff {
     bool cor = false;
