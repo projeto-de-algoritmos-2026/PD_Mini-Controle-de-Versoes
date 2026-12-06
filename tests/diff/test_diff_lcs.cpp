@@ -1,4 +1,4 @@
-#include "diff_lcs.h"
+#include "diff/diff_lcs.h"
 #include <gtest/gtest.h>
 #include <algorithm>
 #include <string>

@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 #include "diff/diff_comum.h"
-#include "diff_lcs.h"
+#include "diff/diff_lcs.h"
 #include "diff_patience.h"
 #include "estrategias.h"
 #include "util/texto.h"

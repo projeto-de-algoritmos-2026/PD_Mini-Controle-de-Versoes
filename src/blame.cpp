@@ -1,5 +1,5 @@
 #include "blame.h"
-#include "diff_lcs.h"
+#include "diff/diff_lcs.h"
 std::vector<int> calcularBlame(const std::vector<Texto>& versoes) {
     if (versoes.empty()) return {};
     std::vector<int> origem(versoes[0].linhas.size(), 1);

@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 #include "blame.h"
-#include "diff_lcs.h"
+#include "diff/diff_lcs.h"
 #include "diff_patience.h"
 #include "estrategias.h"
 #include "huffman.h"

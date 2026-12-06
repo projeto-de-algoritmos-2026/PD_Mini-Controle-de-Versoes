@@ -1,4 +1,4 @@
-#include "diff_lcs.h"
+#include "diff/diff_lcs.h"
 #include <algorithm>
 #include <cstdint>
 #include <iostream>

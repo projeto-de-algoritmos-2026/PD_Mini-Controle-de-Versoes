@@ -2,7 +2,7 @@
 #include <gtest/gtest.h>
 #include <sstream>
 #include <string>
-#include "diff_lcs.h"
+#include "diff/diff_lcs.h"
 
 static std::string diff(const std::string& a, const std::string& b, bool cor, bool caractere) {
     const Texto textoA = dividirEmLinhas(a);

@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 #include "auxiliares.h"
-#include "diff_lcs.h"
+#include "diff/diff_lcs.h"
 
 using Linhas = std::vector<std::string>;
 
